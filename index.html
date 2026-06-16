@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Codex AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>🤖 My Codex AI</h1>
+
+<div id="chat"></div>
+
+<div class="input">
+<input id="msg" placeholder="Ask coding question...">
+<button onclick="send()">Send</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>body{
+background:#0d1117;
+color:white;
+font-family:Arial;
+}
+
+h1{
+text-align:center;
+}
+
+#chat{
+width:80%;
+height:450px;
+margin:auto;
+background:#161b22;
+padding:20px;
+overflow:auto;
+border-radius:15px;
+}
+
+.user{
+background:#2563eb;
+padding:10px;
+margin:10px;
+border-radius:10px;
+}
+
+.ai{
+background:#21262d;
+padding:10px;
+margin:10px;
+border-radius:10px;
+}
+
+.input{
+text-align:center;
+margin-top:20px;
+}
+
+input{
+width:60%;
+padding:15px;
+border-radius:10px;
+}
+
+button{
+padding:15px;
+background:#00ff99;
+border:0;
+border-radius:10px;
+}function send(){
+
+let input=document.getElementById("msg");
+let chat=document.getElementById("chat");
+
+let q=input.value;
+
+chat.innerHTML += 
+`<div class="user">You: ${q}</div>`;
+
+let answer="";
+
+if(q.toLowerCase().includes("python")){
+answer=
+`Python Code:
+
+print("Hello Codex AI")`;
+}
+
+else if(q.toLowerCase().includes("game")){
+answer=
+`Game banane ke liye Unity, Unreal Engine ya Roblox Studio use kar sakte ho.`;
+}
+
+else if(q.toLowerCase().includes("html")){
+answer=
+`HTML website ka structure banata hai.`;
+}
+
+else{
+answer=
+`Main My Codex AI hoon. Mujhe programming questions pocho.`;
+}
+
+
+chat.innerHTML +=
+`<div class="ai">AI:<br>${answer}</div>`;
+
+input.value="";
+
+chat.scrollTop=chat.scrollHeight;
+
+}
